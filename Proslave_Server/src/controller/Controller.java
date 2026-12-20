@@ -4,9 +4,11 @@
  */
 package controller;
 
+import domen.Menadzer;
 import java.util.ArrayList;
 import java.util.List;
 import niti.ObradaKlijentskihZahteva;
+import soperacije.menadzer.LoginSO;
 
 /**
  *
@@ -27,6 +29,13 @@ public class Controller {
 
     public List<ObradaKlijentskihZahteva> getOkz() {
         return okz;
+    }
+
+    public Menadzer login(Menadzer m) throws Exception {
+        LoginSO login=new LoginSO();
+        login.izvrsi(m, null);
+        return login.getM();
+        
     }
     
 }

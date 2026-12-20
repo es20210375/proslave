@@ -105,7 +105,7 @@ public class Menadzer  implements ApstraktniDomenskiObjekat{
 
     @Override
     public String toString() {
-        return  ime + "" + prezime+ ""+kontaktTel;
+        return  ime + " " + email;
     }
 
     @Override
@@ -135,7 +135,8 @@ public class Menadzer  implements ApstraktniDomenskiObjekat{
 
     @Override
     public String vratiVrednostiZaUbacivanje() {
-        return "'"+ime+"','"+prezime+"',"+kontaktTel+",'"+email+"'";
+         return "'" + ime + "','" + prezime + "','" + kontaktTel + "','" + email + "'";
+
     }
 
     @Override
@@ -147,16 +148,29 @@ public class Menadzer  implements ApstraktniDomenskiObjekat{
 
     @Override
     public String vratiVrednostiZaIzmenu() {
-        return "ime='"+ime+"', prezime='"+prezime+"', kontaktTel="+kontaktTel+"', email='"+email+"'";
+        return "ime='" + ime + "', prezime='" + prezime
+            + "', kontaktTel='" + kontaktTel + "', email='" + email + "'";
     }
 
     @Override
     public void postaviGenerisaniKljuc(int id) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        this.idMenadzera = id;
     }
     @Override
     public ApstraktniDomenskiObjekat vratiObjekatIzRs(ResultSet rs) throws Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+         Menadzer m = null;
+
+    if (rs.next()) {
+        int id = rs.getInt("menadzer.idMenadzera");
+        String ime = rs.getString("menadzer.ime");
+        String prezime = rs.getString("menadzer.prezime");
+        String kontaktTel = rs.getString("menadzer.kontaktTel");
+        String email = rs.getString("menadzer.email");
+
+        m = new Menadzer(id, ime, prezime, kontaktTel, email);
+    }
+
+    return m;
     }
     
 }

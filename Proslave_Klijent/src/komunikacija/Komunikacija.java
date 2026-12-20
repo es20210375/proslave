@@ -4,6 +4,8 @@
  */
 package komunikacija;
 
+import cordinator.Cordinator;
+import domen.Menadzer;
 import java.io.IOException;
 import java.net.Socket;
 
@@ -34,5 +36,15 @@ public class Komunikacija {
             
         }
         
+    }
+
+    public Menadzer logIn(String ime, String email) {
+        Menadzer menadzer=new Menadzer(0, ime,null, null,email);
+        Zahtev z=new Zahtev(menadzer, Operacija.LOGIN);
+        posiljalac.posalji(z);
+        Odgovor odg=(Odgovor) primalac.primi();
+        System.out.println("komunikacija.Komunikacija.logIn()" + ((Menadzer)odg.getOdgovor()).toString());
+       return  (Menadzer) odg.getOdgovor();
+       
     }
 }

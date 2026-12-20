@@ -4,12 +4,17 @@
  */
 package niti;
 
+import controller.Controller;
+import domen.Menadzer;
 import java.io.Serializable;
 import java.net.Socket;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import komunikacija.Odgovor;
 import komunikacija.Posiljalac;
 import komunikacija.Primalac;
 import komunikacija.Zahtev;
+import komunikacija.Operacija;
 
 /**
  *
@@ -32,17 +37,30 @@ public class ObradaKlijentskihZahteva extends Thread{
         while (!kraj) {            
             Zahtev zahtev=(Zahtev) primalac.primi();
             Odgovor odgovor=new Odgovor();
-            /*switch (zahtev.getOperacija()) {
-                case val:
+            try{
+            switch (zahtev.getOperacija()) {
+                
+                case LOGIN:
+                    Menadzer m=(Menadzer) zahtev.getParametar();
+                
+                   
+                        Menadzer uloguj=Controller.getInstacne().login(m);
                     
+                
+                    odgovor.setOdgovor(uloguj);
                     break;
+                    
                 default:
                     throw new AssertionError();
-            }*/
+                    
+            }
             posiljalac.posalji(odgovor);
-        }
+        } catch (Exception ex) {
+                        Logger.getLogger(ObradaKlijentskihZahteva.class.getName()).log(Level.SEVERE, null, ex);
+                    }
     }
     
     
     
+}
 }
