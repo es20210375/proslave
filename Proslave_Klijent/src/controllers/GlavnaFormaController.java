@@ -18,10 +18,19 @@ public class GlavnaFormaController {
     public GlavnaFormaController(GlavnaForma gf,Menadzer men) {
         this.gf = gf;
         ulogovani=men;
+        pripremiFormu();
     }
 
     public void otvoriFormu() {
         gf.setVisible(true);
+    }
+
+    private void pripremiFormu() {
+        gf.getjLabelPrijavljen().setText(ulogovani.getIme()+" "+ulogovani.getPrezime());
+    }
+
+    public GlavnaForma getGf() {
+        return gf;
     }
     
 }

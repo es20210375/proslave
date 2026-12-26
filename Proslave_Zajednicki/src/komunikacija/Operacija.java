@@ -9,5 +9,5 @@ package komunikacija;
  * @author Emilija
  */
 public enum Operacija {
-    LOGIN
+    LOGIN,SACUVAJ_GOSTA, VRATI_SVE_GOSTE
 }

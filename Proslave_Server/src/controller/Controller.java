@@ -4,10 +4,13 @@
  */
 package controller;
 
+import domen.Gost;
 import domen.Menadzer;
 import java.util.ArrayList;
 import java.util.List;
 import niti.ObradaKlijentskihZahteva;
+import soperacije.gost.SacuvajGostaSO;
+import soperacije.gost.VratiSveGosteSO;
 import soperacije.menadzer.LoginSO;
 
 /**
@@ -36,6 +39,19 @@ public class Controller {
         login.izvrsi(m, null);
         return login.getM();
         
+    }
+
+    public boolean sacuvajGosta(Gost gost) throws Exception {
+        SacuvajGostaSO sacuvajGosta=new SacuvajGostaSO();
+        sacuvajGosta.izvrsi(gost, null);
+        return sacuvajGosta.isUspeh();
+        
+    }
+
+    public List<Gost> vratiSveGoste() throws Exception {
+        VratiSveGosteSO vratiSveGosteSO=new VratiSveGosteSO();
+        vratiSveGosteSO.izvrsi(null, null);
+        return vratiSveGosteSO.getLista();
     }
     
 }

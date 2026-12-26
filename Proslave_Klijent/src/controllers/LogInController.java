@@ -44,6 +44,8 @@ private final LoginForma lf;
                +" email unet "+email);
                if(ulogovani.getEmail().equals(email)&&ulogovani.getIme().equals(ime)){
                     Cordinator.getInstance().otvoriGlavnuFormu(ulogovani);
+                    Cordinator.getInstance().setUlogovani(ulogovani);
+                    lf.dispose();
                }
            }
        });

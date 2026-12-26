@@ -93,7 +93,7 @@ public class Gost implements ApstraktniDomenskiObjekat{
 
     @Override
     public String toString() {
-        return  ime + "" + prezime + "" + kontaktTel;
+        return  ime + " " + prezime + " " + kontaktTel;
     }
 
     @Override
@@ -106,8 +106,8 @@ public class Gost implements ApstraktniDomenskiObjekat{
        List<ApstraktniDomenskiObjekat>lista=new ArrayList<>();
       while(rs.next()){
           int id=rs.getInt("gost.idGosta");
-          String ime=rs.getString("gost.naziv");
-          String prezime=rs.getString("gost.opis");
+          String ime=rs.getString("gost.ime");
+          String prezime=rs.getString("gost.prezime");
           
          String kontaktTel=rs.getString("gost.kontaktTel");
           Gost g=new Gost(id, ime, prezime, kontaktTel);

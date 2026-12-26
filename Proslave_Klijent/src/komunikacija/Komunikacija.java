@@ -5,9 +5,11 @@
 package komunikacija;
 
 import cordinator.Cordinator;
+import domen.Gost;
 import domen.Menadzer;
 import java.io.IOException;
 import java.net.Socket;
+import java.util.List;
 
 /**
  *
@@ -46,5 +48,19 @@ public class Komunikacija {
         System.out.println("komunikacija.Komunikacija.logIn()" + ((Menadzer)odg.getOdgovor()).toString());
        return  (Menadzer) odg.getOdgovor();
        
+    }
+
+    public boolean sacuvajGosta(Gost gost) {
+        Zahtev z=new Zahtev(gost, Operacija.SACUVAJ_GOSTA);
+        posiljalac.posalji(z);
+        Odgovor odg=(Odgovor) primalac.primi();
+        return (boolean) odg.getOdgovor();
+    }
+
+    public List<Gost> vratiListuSviGosti() {
+       Zahtev z=new Zahtev(null, Operacija.VRATI_SVE_GOSTE); 
+       posiljalac.posalji(z);
+       Odgovor odg=(Odgovor) primalac.primi();
+       return (List<Gost>) odg.getOdgovor();
     }
 }

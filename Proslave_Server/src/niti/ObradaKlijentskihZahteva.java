@@ -5,9 +5,11 @@
 package niti;
 
 import controller.Controller;
+import domen.Gost;
 import domen.Menadzer;
 import java.io.Serializable;
 import java.net.Socket;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import komunikacija.Odgovor;
@@ -49,7 +51,16 @@ public class ObradaKlijentskihZahteva extends Thread{
                 
                     odgovor.setOdgovor(uloguj);
                     break;
-                    
+                case SACUVAJ_GOSTA:
+                    Gost gost=(Gost) zahtev.getParametar();
+                    boolean sacuvanGost=Controller.getInstacne().sacuvajGosta(gost);
+                    odgovor.setOdgovor(sacuvanGost);
+                    break;
+                case VRATI_SVE_GOSTE:
+                    List<Gost>lista;
+                lista = Controller.getInstacne().vratiSveGoste();
+                   odgovor.setOdgovor(lista);
+                    break; 
                 default:
                     throw new AssertionError();
                     
