@@ -63,4 +63,21 @@ public class Komunikacija {
        Odgovor odg=(Odgovor) primalac.primi();
        return (List<Gost>) odg.getOdgovor();
     }
+
+    public List<Gost> vratiListuSviGostiKriterijumIme(String unos) {
+        Zahtev z=new Zahtev(unos,Operacija.VRATI_GOSTE_KRITERIJUM_IME);
+        posiljalac.posalji(z);
+        Odgovor odg=(Odgovor) primalac.primi();
+       return (List<Gost>) odg.getOdgovor();
+        
+    }
+
+    public List<Gost> vratiListuSviGostiKriterijumImePrezime(String unos) {
+        Zahtev z=new Zahtev(unos,Operacija.VRATI_GOSTE_KRITERIJUM_IMEPREZIME);
+        posiljalac.posalji(z);
+        Odgovor odg=(Odgovor) primalac.primi();
+       return (List<Gost>) odg.getOdgovor();
+    }
+
+    
 }

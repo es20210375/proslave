@@ -54,6 +54,14 @@ public class GostForma extends javax.swing.JDialog {
     public void setjTable1(JTable jTable1) {
         this.jTable1 = jTable1;
     }
+
+    public JButton getjButtonResetuj() {
+        return jButtonResetuj;
+    }
+
+    public void setjButtonResetuj(JButton jButtonResetuj) {
+        this.jButtonResetuj = jButtonResetuj;
+    }
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -78,6 +86,7 @@ public class GostForma extends javax.swing.JDialog {
         jLabel6 = new javax.swing.JLabel();
         jTextFieldImePrezime = new javax.swing.JTextField();
         jButtonPretrazi = new javax.swing.JButton();
+        jButtonResetuj = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -110,6 +119,8 @@ public class GostForma extends javax.swing.JDialog {
         jLabel6.setText("Pretraga po imenu i prezimenu : ");
 
         jButtonPretrazi.setText("Pretrazi");
+
+        jButtonResetuj.setText("Resetuj");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -154,6 +165,8 @@ public class GostForma extends javax.swing.JDialog {
                 .addComponent(jTextFieldImePrezime, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(47, 47, 47)
                 .addComponent(jButtonPretrazi)
+                .addGap(18, 18, 18)
+                .addComponent(jButtonResetuj)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -169,7 +182,8 @@ public class GostForma extends javax.swing.JDialog {
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jTextFieldImePrezime, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonPretrazi))
+                    .addComponent(jButtonPretrazi)
+                    .addComponent(jButtonResetuj))
                 .addGap(28, 28, 28)
                 .addComponent(jLabel1)
                 .addGap(6, 6, 6)
@@ -201,6 +215,7 @@ public class GostForma extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonPretrazi;
+    private javax.swing.JButton jButtonResetuj;
     private javax.swing.JButton jButtonSacuvajGosta;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -218,5 +233,13 @@ public class GostForma extends javax.swing.JDialog {
 
     public void addKreirajActionLisener(ActionListener actionListener) {
         jButtonSacuvajGosta.addActionListener(actionListener);
+    }
+
+    public void addPretraziActionLisener(ActionListener actionListener) {
+        jButtonPretrazi.addActionListener(actionListener);
+    }
+
+    public void addResetujActionLisener(ActionListener actionListener) {
+         jButtonResetuj.addActionListener(actionListener);
     }
 }

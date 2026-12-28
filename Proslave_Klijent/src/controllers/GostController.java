@@ -56,6 +56,48 @@ public class GostController {
                pripremiFormu();
             }
         });
+        gostF.addPretraziActionLisener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+               pretrazi(e);
+            }
+
+            private void pretrazi(ActionEvent e) {
+                String unos=gostF.getjTextFieldImePrezime().getText();
+                String [] niz=unos.split(" ");
+                if(niz.length==1){
+                    Komunikacija.getInstance().komunikacija();
+                  List<Gost>listaKriterijumIme= Komunikacija.getInstance().vratiListuSviGostiKriterijumIme(unos);
+                  if(listaKriterijumIme!=null){
+                      TabelaSviGosti model=new TabelaSviGosti(listaKriterijumIme);
+                      gostF.getjTable1().setModel(model);
+                  }else{
+                      JOptionPane.showMessageDialog(gostF, "Nije moguce pronaci gosta po zadatom kriterijumu", "Greska", JOptionPane.ERROR_MESSAGE);
+                  }
+                }else if(niz.length==2){
+                    Komunikacija.getInstance().komunikacija();
+                  List<Gost>listaKriterijumImePrezime= Komunikacija.getInstance().vratiListuSviGostiKriterijumImePrezime(unos);
+                  if(listaKriterijumImePrezime!=null){
+                      TabelaSviGosti model=new TabelaSviGosti(listaKriterijumImePrezime);
+                      gostF.getjTable1().setModel(model);
+                  }else{
+                      JOptionPane.showMessageDialog(gostF, "Nije moguce pronaci gosta po zadatom kriterijumu", "Greska", JOptionPane.ERROR_MESSAGE);
+                  }
+                }else{
+                    JOptionPane.showMessageDialog(gostF, "Nije moguce pronaci gosta po zadatom kriterijumu", "Greska", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
+        gostF.addResetujActionLisener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+               resetuj(e);
+            }
+
+            private void resetuj(ActionEvent e) {
+                pripremiFormu();
+            }
+        });
     }
 
     private void pripremiFormu() {
@@ -63,6 +105,7 @@ public class GostController {
          List<Gost>lista=Komunikacija.getInstance().vratiListuSviGosti();
          TabelaSviGosti model=new TabelaSviGosti(lista);
          gostF.getjTable1().setModel(model);
+         gostF.getjTextFieldImePrezime().setText(" ");
     }
     
 }

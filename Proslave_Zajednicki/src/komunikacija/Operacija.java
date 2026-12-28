@@ -9,5 +9,5 @@ package komunikacija;
  * @author Emilija
  */
 public enum Operacija {
-    LOGIN,SACUVAJ_GOSTA, VRATI_SVE_GOSTE
+    LOGIN,SACUVAJ_GOSTA, VRATI_SVE_GOSTE, VRATI_GOSTE_KRITERIJUM_IME, VRATI_GOSTE_KRITERIJUM_IMEPREZIME
 }

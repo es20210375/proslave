@@ -10,7 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 import niti.ObradaKlijentskihZahteva;
 import soperacije.gost.SacuvajGostaSO;
+import soperacije.gost.VratiSveGosteKriterijumImeSO;
 import soperacije.gost.VratiSveGosteSO;
+import soperacije.gost.VratiSveGostekriterijumImePrezimeSO;
 import soperacije.menadzer.LoginSO;
 
 /**
@@ -52,6 +54,18 @@ public class Controller {
         VratiSveGosteSO vratiSveGosteSO=new VratiSveGosteSO();
         vratiSveGosteSO.izvrsi(null, null);
         return vratiSveGosteSO.getLista();
+    }
+
+    public List<Gost> vratiSveGosteKriterijumIme(String ime) throws Exception {
+        VratiSveGosteKriterijumImeSO vsgki=new VratiSveGosteKriterijumImeSO();
+        vsgki.izvrsi(ime, null);
+        return vsgki.getLista();
+    }
+
+    public List<Gost> vratiSveGosteKriterijumImePrezime(String unos) throws Exception {
+        VratiSveGostekriterijumImePrezimeSO vsgkip=new VratiSveGostekriterijumImePrezimeSO();
+        vsgkip.izvrsi(unos, null);
+        return vsgkip.getLista();
     }
     
 }

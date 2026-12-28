@@ -61,6 +61,16 @@ public class ObradaKlijentskihZahteva extends Thread{
                 lista = Controller.getInstacne().vratiSveGoste();
                    odgovor.setOdgovor(lista);
                     break; 
+                case VRATI_GOSTE_KRITERIJUM_IME:
+                    String ime=(String) zahtev.getParametar();
+                    List<Gost>listaKriterijumIme=Controller.getInstacne().vratiSveGosteKriterijumIme(ime);
+                    odgovor.setOdgovor(listaKriterijumIme);
+                    break;
+                case VRATI_GOSTE_KRITERIJUM_IMEPREZIME:
+                    String unos=(String) zahtev.getParametar();
+                    List<Gost>listaKriterijumImePrezime=Controller.getInstacne().vratiSveGosteKriterijumImePrezime(unos);
+                    odgovor.setOdgovor(listaKriterijumImePrezime);
+                    break;
                 default:
                     throw new AssertionError();
                     
