@@ -4,16 +4,22 @@
  */
 package controller;
 
+import domen.DomacinProslave;
 import domen.Gost;
 import domen.Menadzer;
+import domen.NacinPlacanja;
 import java.util.ArrayList;
 import java.util.List;
 import niti.ObradaKlijentskihZahteva;
+import soperacije.domacinProslave.IzbrisiDomacinaProslaveSO;
+import soperacije.domacinProslave.SacuvajDomacinaProslaveSO;
+import soperacije.domacinProslave.VratiSveDomacineProslaveSO;
 import soperacije.gost.SacuvajGostaSO;
 import soperacije.gost.VratiSveGosteKriterijumImeSO;
 import soperacije.gost.VratiSveGosteSO;
 import soperacije.gost.VratiSveGostekriterijumImePrezimeSO;
 import soperacije.menadzer.LoginSO;
+import soperacije.nacinPlacanja.VratiSveNacinePlacanjaSO;
 
 /**
  *
@@ -66,6 +72,29 @@ public class Controller {
         VratiSveGostekriterijumImePrezimeSO vsgkip=new VratiSveGostekriterijumImePrezimeSO();
         vsgkip.izvrsi(unos, null);
         return vsgkip.getLista();
+    }
+
+    public List<NacinPlacanja> vratiSveNacinePlacanja() throws Exception {
+       VratiSveNacinePlacanjaSO vsnpso=new VratiSveNacinePlacanjaSO();
+          vsnpso.izvrsi(null, null);
+          return vsnpso.getLista();
+    }
+
+    public boolean sacuvajDomacina(DomacinProslave domacin) throws Exception {
+        SacuvajDomacinaProslaveSO sdpso=new SacuvajDomacinaProslaveSO();
+        sdpso.izvrsi(domacin, null);
+        return sdpso.isUspeh();
+    }
+
+    public List<DomacinProslave> vratiSveDomacineProslave() throws Exception {
+        VratiSveDomacineProslaveSO vsdso=new VratiSveDomacineProslaveSO();
+        vsdso.izvrsi(null, null);
+        return vsdso.getLista();
+    }
+
+    public void izbrisiDomacina(DomacinProslave domacinBrisanje) throws Exception {
+        IzbrisiDomacinaProslaveSO idpso=new IzbrisiDomacinaProslaveSO();
+        idpso.izvrsi(domacinBrisanje, null);
     }
     
 }

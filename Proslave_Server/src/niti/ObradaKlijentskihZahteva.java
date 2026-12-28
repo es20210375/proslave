@@ -5,8 +5,10 @@
 package niti;
 
 import controller.Controller;
+import domen.DomacinProslave;
 import domen.Gost;
 import domen.Menadzer;
+import domen.NacinPlacanja;
 import java.io.Serializable;
 import java.net.Socket;
 import java.util.List;
@@ -70,6 +72,24 @@ public class ObradaKlijentskihZahteva extends Thread{
                     String unos=(String) zahtev.getParametar();
                     List<Gost>listaKriterijumImePrezime=Controller.getInstacne().vratiSveGosteKriterijumImePrezime(unos);
                     odgovor.setOdgovor(listaKriterijumImePrezime);
+                    break;
+                case VRATI_SVE_NACINE_PLACANJA:
+                    List<NacinPlacanja>listaNacina=Controller.getInstacne().vratiSveNacinePlacanja();
+                    odgovor.setOdgovor(listaNacina);
+                    break;
+                case SACUVAJ_DOMACINA_PROSLAVE:
+                    DomacinProslave domacin=(DomacinProslave) zahtev.getParametar();
+                    boolean sacuvanDomacin=Controller.getInstacne().sacuvajDomacina(domacin);
+                    odgovor.setOdgovor(sacuvanDomacin);
+                    break;
+                case VRATI_SVE_DOMACINE_PROSLAVE:
+                    List<DomacinProslave>listaDomacina=Controller.getInstacne().vratiSveDomacineProslave();
+                    odgovor.setOdgovor(listaDomacina);
+                    break;
+                case IZBRISI_DOMACINA_PROSLAVE:
+                    DomacinProslave domacinBrisanje=(DomacinProslave) zahtev.getParametar();
+                    Controller.getInstacne().izbrisiDomacina(domacinBrisanje);
+                    odgovor.setOdgovor(null);
                     break;
                 default:
                     throw new AssertionError();

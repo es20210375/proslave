@@ -113,26 +113,30 @@ public class DomacinProslave implements ApstraktniDomenskiObjekat{
 
     @Override
     public List<ApstraktniDomenskiObjekat> vratiListu(ResultSet rs) throws Exception {
-         List<ApstraktniDomenskiObjekat> lista = new ArrayList<>();
-        if (rs.next()) {
+          List<ApstraktniDomenskiObjekat> lista = new ArrayList<>();
 
-        int id = rs.getInt("domacinproslave.idPacijent");
+    while (rs.next()) {
+        int id = rs.getInt("domacinproslave.idDomacina");
         String ime = rs.getString("domacinproslave.ime");
         String prezime = rs.getString("domacinproslave.prezime");
         String kontaktTel = rs.getString("domacinproslave.kontaktTel");
-
 
         NacinPlacanja np = new NacinPlacanja(
                 rs.getInt("nacinplacanja.idNacinaPlacanja"),
                 rs.getString("nacinplacanja.naziv")
         );
 
-        DomacinProslave dp=new DomacinProslave(id, ime, prezime, kontaktTel, np);
+        DomacinProslave dp = new DomacinProslave(
+                id, ime, prezime, kontaktTel, np
+        );
+
         lista.add(dp);
     }
 
     return lista;
     }
+
+    
 
     @Override
     public String vratiKoloneZaUbacivanje() {
@@ -154,7 +158,7 @@ public class DomacinProslave implements ApstraktniDomenskiObjekat{
     public ApstraktniDomenskiObjekat vratiObjekatIzRs(ResultSet rs) throws Exception {
        if (rs.next()) {
 
-        int id = rs.getInt("domacinproslave.idPacijent");
+        int id = rs.getInt("domacinproslave.idDomacina");
         String ime = rs.getString("domacinproslave.ime");
         String prezime = rs.getString("domacinproslave.prezime");
         String kontakt = rs.getString("domacinproslave.kontaktTel");

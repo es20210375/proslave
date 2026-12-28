@@ -7,10 +7,14 @@ package cordinator;
 import controllers.GlavnaFormaController;
 import controllers.GostController;
 import controllers.LogInController;
+import controllers.PretragaBrisanjeDomacinaController;
+import controllers.SacuvajDomacinaProslaveController;
 import domen.Menadzer;
 import forme.GlavnaForma;
 import forme.GostForma;
+import forme.KreirajDomacinaProslaveForma;
 import forme.LoginForma;
+import forme.PretragaBrisanjeDomacinForma;
 
 /**
  *
@@ -21,6 +25,8 @@ public class Cordinator {
     private LogInController loginController;
     private GlavnaFormaController glavnaFormaController;
     private GostController gostController;
+    private SacuvajDomacinaProslaveController sacuvajDomacinaProslaveController;
+    private PretragaBrisanjeDomacinaController pretragaBrisanjeDomacinaController;
     Menadzer ulogovani;
     public static Cordinator getInstance(){
         if(instacne==null){
@@ -58,6 +64,16 @@ public class Cordinator {
     public void otvoriGostFormu() {
         gostController=new GostController(new GostForma(glavnaFormaController.getGf(),true));
         gostController.otvoriFormu();
+    }
+
+    public void otvoriKreirajDomacinaProslaveFormu(String mood) {
+        sacuvajDomacinaProslaveController=new SacuvajDomacinaProslaveController(new KreirajDomacinaProslaveForma(),mood);
+        sacuvajDomacinaProslaveController.otvoriFormu();
+    }
+
+    public void otvoriPretraguBrisanjeDomacinaFormu() {
+        pretragaBrisanjeDomacinaController=new PretragaBrisanjeDomacinaController(new PretragaBrisanjeDomacinForma());
+        pretragaBrisanjeDomacinaController.otvoriFormu();
     }
     
 }

@@ -5,8 +5,10 @@
 package komunikacija;
 
 import cordinator.Cordinator;
+import domen.DomacinProslave;
 import domen.Gost;
 import domen.Menadzer;
+import domen.NacinPlacanja;
 import java.io.IOException;
 import java.net.Socket;
 import java.util.List;
@@ -77,6 +79,33 @@ public class Komunikacija {
         posiljalac.posalji(z);
         Odgovor odg=(Odgovor) primalac.primi();
        return (List<Gost>) odg.getOdgovor();
+    }
+
+    public List<NacinPlacanja> vratiSveNacinePlacanja() {
+        Zahtev z=new Zahtev(null,Operacija.VRATI_SVE_NACINE_PLACANJA);
+        posiljalac.posalji(z);
+        Odgovor odg=(Odgovor) primalac.primi();
+       return (List<NacinPlacanja>) odg.getOdgovor();
+    }
+
+    public boolean sacuvajDomacinaProslave(DomacinProslave domacin) {
+       Zahtev z=new Zahtev(domacin, Operacija.SACUVAJ_DOMACINA_PROSLAVE);
+        posiljalac.posalji(z);
+        Odgovor odg=(Odgovor) primalac.primi();
+        return (boolean) odg.getOdgovor();
+    }
+
+    public List<DomacinProslave> vratiSveDomacineProslave() {
+        Zahtev z=new Zahtev(null,Operacija.VRATI_SVE_DOMACINE_PROSLAVE);
+        posiljalac.posalji(z);
+        Odgovor odg=(Odgovor) primalac.primi();
+       return (List<DomacinProslave>) odg.getOdgovor();
+    }
+
+    public void izbrisiDomacina(DomacinProslave dp) {
+        Zahtev z=new Zahtev(dp,Operacija.IZBRISI_DOMACINA_PROSLAVE);
+        posiljalac.posalji(z);
+        Odgovor odg=(Odgovor) primalac.primi();
     }
 
     
