@@ -7,6 +7,7 @@ package forme;
 import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JTable;
+import javax.swing.JTextField;
 
 /**
  *
@@ -46,6 +47,31 @@ public class PretragaBrisanjeDomacinForma extends javax.swing.JFrame {
     public void setjTable1(JTable jTable1) {
         this.jTable1 = jTable1;
     }
+
+    public JTextField getjTextFieldImePretraga() {
+        return jTextFieldImePretraga;
+    }
+
+    public void setjTextFieldImePretraga(JTextField jTextFieldImePretraga) {
+        this.jTextFieldImePretraga = jTextFieldImePretraga;
+    }
+
+    public JButton getjButtonResetuj() {
+        return jButtonResetuj;
+    }
+
+    public void setjButtonResetuj(JButton jButtonResetuj) {
+        this.jButtonResetuj = jButtonResetuj;
+    }
+
+    public JButton getjButtonAzuriraj() {
+        return jButtonAzuriraj;
+    }
+
+    public void setjButtonAzuriraj(JButton jButtonAzuriraj) {
+        this.jButtonAzuriraj = jButtonAzuriraj;
+    }
+    
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -62,8 +88,10 @@ public class PretragaBrisanjeDomacinForma extends javax.swing.JFrame {
         jTextFieldImePretraga = new javax.swing.JTextField();
         jButtonPretraga = new javax.swing.JButton();
         jButtonIzbrisi = new javax.swing.JButton();
+        jButtonResetuj = new javax.swing.JButton();
+        jButtonAzuriraj = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -84,26 +112,34 @@ public class PretragaBrisanjeDomacinForma extends javax.swing.JFrame {
 
         jButtonIzbrisi.setText("Izbrisi");
 
+        jButtonResetuj.setText("Resetuj");
+
+        jButtonAzuriraj.setText("Azuriraj");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(30, 30, 30)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jTextFieldImePretraga, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(46, 46, 46)
+                .addComponent(jButtonPretraga)
+                .addGap(26, 26, 26)
+                .addComponent(jButtonResetuj)
+                .addContainerGap(226, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(17, 17, 17)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jButtonAzuriraj))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(30, 30, 30)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(jTextFieldImePretraga, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(46, 46, 46)
-                        .addComponent(jButtonPretraga)))
-                .addContainerGap(245, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jButtonIzbrisi)
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(jButtonIzbrisi)))
                 .addGap(27, 27, 27))
         );
         layout.setVerticalGroup(
@@ -113,9 +149,12 @@ public class PretragaBrisanjeDomacinForma extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(jTextFieldImePretraga, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonPretraga))
+                    .addComponent(jButtonPretraga)
+                    .addComponent(jButtonResetuj))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButtonAzuriraj, javax.swing.GroupLayout.Alignment.TRAILING))
                 .addGap(18, 18, 18)
                 .addComponent(jButtonIzbrisi)
                 .addGap(40, 40, 40))
@@ -127,8 +166,10 @@ public class PretragaBrisanjeDomacinForma extends javax.swing.JFrame {
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButtonAzuriraj;
     private javax.swing.JButton jButtonIzbrisi;
     private javax.swing.JButton jButtonPretraga;
+    private javax.swing.JButton jButtonResetuj;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
@@ -137,5 +178,17 @@ public class PretragaBrisanjeDomacinForma extends javax.swing.JFrame {
 
     public void addObrisiActionLisener(ActionListener actionListener) {
     jButtonIzbrisi.addActionListener(actionListener);
+    }
+
+    public void addPretraziActionLisener(ActionListener actionListener) {
+       jButtonPretraga.addActionListener(actionListener);
+    }
+
+    public void addResetujActionLisener(ActionListener actionListener) {
+    jButtonResetuj.addActionListener(actionListener);
+    }
+
+    public void addAzurirajActionLisener(ActionListener actionListener) {
+    jButtonAzuriraj.addActionListener(actionListener);
     }
 }

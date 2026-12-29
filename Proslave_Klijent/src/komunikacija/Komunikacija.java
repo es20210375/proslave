@@ -108,5 +108,18 @@ public class Komunikacija {
         Odgovor odg=(Odgovor) primalac.primi();
     }
 
+    public List<DomacinProslave> vratiSveDomacinePoKriterijumu(String unos) {
+       Zahtev z=new Zahtev(unos,Operacija.VRATI_SVE_DOMACINE_PROSLAVE_PO_KRITERIJUMU);
+        posiljalac.posalji(z);
+        Odgovor odg=(Odgovor) primalac.primi();
+       return (List<DomacinProslave>) odg.getOdgovor();
+    }
+
+    public void izmeniDomacinaProslave(DomacinProslave menjam) {
+        Zahtev z=new Zahtev(menjam,Operacija.IZMENI_DOMACINA_PROSLAVE);
+        posiljalac.posalji(z);
+        Odgovor odg=(Odgovor) primalac.primi();
+    }
+
     
 }

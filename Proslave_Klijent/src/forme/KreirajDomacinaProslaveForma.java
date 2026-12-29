@@ -64,6 +64,15 @@ public class KreirajDomacinaProslaveForma extends javax.swing.JFrame {
     public void setjComboBox1(JComboBox<NacinPlacanja> jComboBox1) {
         this.jComboBox1 = jComboBox1;
     }
+
+    public JButton getjButtonAzuriraj() {
+        return jButtonAzuriraj;
+    }
+
+    public void setjButtonAzuriraj(JButton jButtonAzuriraj) {
+        this.jButtonAzuriraj = jButtonAzuriraj;
+    }
+    
     
   
     /**
@@ -84,8 +93,9 @@ public class KreirajDomacinaProslaveForma extends javax.swing.JFrame {
         jTextFieldKonTel = new javax.swing.JTextField();
         jComboBox1 = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
+        jButtonAzuriraj = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jButtonSacuvaj.setText("Sacuvaj");
 
@@ -97,12 +107,16 @@ public class KreirajDomacinaProslaveForma extends javax.swing.JFrame {
 
         jLabel4.setText("Nacin placanja :");
 
+        jButtonAzuriraj.setText("Azuriraj");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButtonAzuriraj)
+                .addGap(56, 56, 56)
                 .addComponent(jButtonSacuvaj)
                 .addGap(55, 55, 55))
             .addGroup(layout.createSequentialGroup()
@@ -145,7 +159,9 @@ public class KreirajDomacinaProslaveForma extends javax.swing.JFrame {
                     .addComponent(jLabel3)
                     .addComponent(jTextFieldKonTel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
-                .addComponent(jButtonSacuvaj)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonSacuvaj)
+                    .addComponent(jButtonAzuriraj))
                 .addGap(37, 37, 37))
         );
 
@@ -155,6 +171,7 @@ public class KreirajDomacinaProslaveForma extends javax.swing.JFrame {
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButtonAzuriraj;
     private javax.swing.JButton jButtonSacuvaj;
     private javax.swing.JComboBox<NacinPlacanja> jComboBox1;
     private javax.swing.JLabel jLabel1;
@@ -168,5 +185,9 @@ public class KreirajDomacinaProslaveForma extends javax.swing.JFrame {
 
     public void addKreirajActionLisener(ActionListener actionListener) {
         jButtonSacuvaj.addActionListener(actionListener);
+    }
+
+    public void addAzurirajActionLisener(ActionListener actionListener) {
+      jButtonAzuriraj.addActionListener(actionListener);
     }
 }

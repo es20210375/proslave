@@ -4,6 +4,8 @@
  */
 package proslave_server;
 
+import forme.ServerForma;
+
 /**
  *
  * @author Emilija
@@ -14,7 +16,8 @@ public class Proslave_Server {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+       ServerForma sf=new ServerForma();
+       sf.setVisible(true);
     }
     
 }

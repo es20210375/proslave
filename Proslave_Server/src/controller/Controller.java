@@ -12,7 +12,9 @@ import java.util.ArrayList;
 import java.util.List;
 import niti.ObradaKlijentskihZahteva;
 import soperacije.domacinProslave.IzbrisiDomacinaProslaveSO;
+import soperacije.domacinProslave.IzmeniDomacinaProslaveSO;
 import soperacije.domacinProslave.SacuvajDomacinaProslaveSO;
+import soperacije.domacinProslave.VratiSveDomacineProslavePoKriterijumuSO;
 import soperacije.domacinProslave.VratiSveDomacineProslaveSO;
 import soperacije.gost.SacuvajGostaSO;
 import soperacije.gost.VratiSveGosteKriterijumImeSO;
@@ -95,6 +97,18 @@ public class Controller {
     public void izbrisiDomacina(DomacinProslave domacinBrisanje) throws Exception {
         IzbrisiDomacinaProslaveSO idpso=new IzbrisiDomacinaProslaveSO();
         idpso.izvrsi(domacinBrisanje, null);
+    }
+
+    public List<DomacinProslave> vratiSveDomacineProslavePoKriterijumu(Object parametar) throws Exception {
+     VratiSveDomacineProslavePoKriterijumuSO vsdppk=new VratiSveDomacineProslavePoKriterijumuSO();
+     vsdppk.izvrsi(parametar, null);
+     return vsdppk.getLista();
+    
+    }
+
+    public void izmeniDomacinaProslave(DomacinProslave izmena) throws Exception {
+        IzmeniDomacinaProslaveSO idpso=new IzmeniDomacinaProslaveSO();
+        idpso.izvrsi(izmena, null);
     }
     
 }

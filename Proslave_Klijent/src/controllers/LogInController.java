@@ -10,7 +10,7 @@ import forme.LoginForma;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import komunikacija.Komunikacija;
-import komunikacija.Odgovor;
+
 
 /**
  *
@@ -38,7 +38,6 @@ private final LoginForma lf;
            private void logIn(ActionEvent e) {
                String ime=lf.getjTextFieldName().getText().trim();
                String email=lf.getjTextFieldEmail().getText().trim();
-               Komunikacija.getInstance().komunikacija();
                Menadzer ulogovani=Komunikacija.getInstance().logIn(ime,email);
                System.out.println("Poredjenje za if ime primljeno "+ulogovani.getIme()+" ime uneto "+ime+" email primljen "+ulogovani.getEmail()
                +" email unet "+email);

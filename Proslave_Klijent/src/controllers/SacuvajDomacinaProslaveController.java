@@ -4,6 +4,7 @@
  */
 package controllers;
 
+import cordinator.Cordinator;
 import domen.DomacinProslave;
 import domen.Gost;
 import domen.NacinPlacanja;
@@ -20,12 +21,12 @@ import komunikacija.Komunikacija;
  */
 public class SacuvajDomacinaProslaveController {
     KreirajDomacinaProslaveForma kdpf;
-    String mood;
-    public SacuvajDomacinaProslaveController(KreirajDomacinaProslaveForma kdpf,String mood) {
+    DomacinProslave menjam;
+    public SacuvajDomacinaProslaveController(KreirajDomacinaProslaveForma kdpf,DomacinProslave zaMenjanje) {
         this.kdpf = kdpf;
-        this.mood=mood;
-        actionLiseners(mood);
+        menjam=zaMenjanje;
         pripremiFormu();
+        actionLiseners(menjam);
         
     }
 
@@ -33,8 +34,9 @@ public class SacuvajDomacinaProslaveController {
         kdpf.setVisible(true);
     }
 
-    private void actionLiseners(String mood) {
-       if(mood.equals("kreiraj")){
+    private void actionLiseners(DomacinProslave menjam) {
+       if(menjam==null){
+           kdpf.getjButtonAzuriraj().setVisible(false);
            kdpf.addKreirajActionLisener(new ActionListener() {
                @Override
                public void actionPerformed(ActionEvent e) {
@@ -42,12 +44,13 @@ public class SacuvajDomacinaProslaveController {
                }
 
                private void kreiraj(ActionEvent e) {
+                   
                    String ime=kdpf.getjTextFieldIme().getText().trim();
                 String prezime=kdpf.getjTextFieldPrezime().getText().trim();
                 String konTel=kdpf.getjTextFieldKonTel().getText().trim();
                 NacinPlacanja nacin=(NacinPlacanja) kdpf.getjComboBox1().getSelectedItem();
                 DomacinProslave domacin=new DomacinProslave(-1,ime,prezime,konTel,nacin);
-                Komunikacija.getInstance().komunikacija();
+               
                boolean uspeh= Komunikacija.getInstance().sacuvajDomacinaProslave(domacin);
                if(uspeh){
                    JOptionPane.showMessageDialog(kdpf, "Uspesno ste sacuvali domacina", "Uspeh",JOptionPane.INFORMATION_MESSAGE);
@@ -60,11 +63,35 @@ public class SacuvajDomacinaProslaveController {
                kdpf.getjTextFieldKonTel().setText("");
                }
            });
+       }else if(menjam!=null){
+           kdpf.getjButtonSacuvaj().setVisible(false);
+           kdpf.getjTextFieldIme().setText(menjam.getIme());
+           kdpf.getjTextFieldPrezime().setText(menjam.getPrezime());
+           kdpf.getjTextFieldKonTel().setText(menjam.getKontaktTel());
+           kdpf.getjComboBox1().setSelectedItem(menjam.getNacinPlacanja());
+           kdpf.addAzurirajActionLisener(new ActionListener() {
+               @Override
+               public void actionPerformed(ActionEvent e) {
+                 azuriraj(e);
+               }
+
+               private void azuriraj(ActionEvent e) {
+                   menjam.setIme(kdpf.getjTextFieldIme().getText());
+                   menjam.setPrezime(kdpf.getjTextFieldPrezime().getText());
+                   menjam.setKontaktTel(kdpf.getjTextFieldKonTel().getText());
+                   menjam.setNacinPlacanja((NacinPlacanja) kdpf.getjComboBox1().getSelectedItem());
+                   Komunikacija.getInstance().izmeniDomacinaProslave(menjam);
+                   Cordinator.getInstance().getPretragaBrisanjeDomacinaController().pripremiFormu();
+                   kdpf.dispose();
+                   
+                   
+               }
+           });
        }
     }
 
     private void pripremiFormu() {
-    Komunikacija.getInstance().komunikacija();
+  
     List<NacinPlacanja>lista=Komunikacija.getInstance().vratiSveNacinePlacanja();
         for (NacinPlacanja nacinPlacanja : lista) {
             kdpf.getjComboBox1().addItem(nacinPlacanja);

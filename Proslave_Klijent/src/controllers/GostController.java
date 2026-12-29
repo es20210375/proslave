@@ -42,7 +42,7 @@ public class GostController {
                 String prezime=gostF.getjTextFieldPrezime().getText().trim();
                 String konTel=gostF.getjTextFieldKonTel().getText().trim();
                 Gost gost=new Gost(-1,ime,prezime,konTel);
-                Komunikacija.getInstance().komunikacija();
+                
                boolean uspeh= Komunikacija.getInstance().sacuvajGosta(gost);
                if(uspeh){
                    JOptionPane.showMessageDialog(gostF, "Uspesno ste sacuvali gosta", "Uspeh",JOptionPane.INFORMATION_MESSAGE);
@@ -66,7 +66,7 @@ public class GostController {
                 String unos=gostF.getjTextFieldImePrezime().getText();
                 String [] niz=unos.split(" ");
                 if(niz.length==1){
-                    Komunikacija.getInstance().komunikacija();
+                    
                   List<Gost>listaKriterijumIme= Komunikacija.getInstance().vratiListuSviGostiKriterijumIme(unos);
                   if(listaKriterijumIme!=null){
                       TabelaSviGosti model=new TabelaSviGosti(listaKriterijumIme);
@@ -75,7 +75,7 @@ public class GostController {
                       JOptionPane.showMessageDialog(gostF, "Nije moguce pronaci gosta po zadatom kriterijumu", "Greska", JOptionPane.ERROR_MESSAGE);
                   }
                 }else if(niz.length==2){
-                    Komunikacija.getInstance().komunikacija();
+                    
                   List<Gost>listaKriterijumImePrezime= Komunikacija.getInstance().vratiListuSviGostiKriterijumImePrezime(unos);
                   if(listaKriterijumImePrezime!=null){
                       TabelaSviGosti model=new TabelaSviGosti(listaKriterijumImePrezime);
@@ -101,7 +101,7 @@ public class GostController {
     }
 
     private void pripremiFormu() {
-        Komunikacija.getInstance().komunikacija();
+        
          List<Gost>lista=Komunikacija.getInstance().vratiListuSviGosti();
          TabelaSviGosti model=new TabelaSviGosti(lista);
          gostF.getjTable1().setModel(model);

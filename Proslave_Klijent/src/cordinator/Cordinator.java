@@ -9,6 +9,7 @@ import controllers.GostController;
 import controllers.LogInController;
 import controllers.PretragaBrisanjeDomacinaController;
 import controllers.SacuvajDomacinaProslaveController;
+import domen.DomacinProslave;
 import domen.Menadzer;
 import forme.GlavnaForma;
 import forme.GostForma;
@@ -66,14 +67,18 @@ public class Cordinator {
         gostController.otvoriFormu();
     }
 
-    public void otvoriKreirajDomacinaProslaveFormu(String mood) {
-        sacuvajDomacinaProslaveController=new SacuvajDomacinaProslaveController(new KreirajDomacinaProslaveForma(),mood);
+    public void otvoriKreirajDomacinaProslaveFormu(DomacinProslave zaMenjanje) {
+        sacuvajDomacinaProslaveController=new SacuvajDomacinaProslaveController(new KreirajDomacinaProslaveForma(),zaMenjanje);
         sacuvajDomacinaProslaveController.otvoriFormu();
     }
 
     public void otvoriPretraguBrisanjeDomacinaFormu() {
         pretragaBrisanjeDomacinaController=new PretragaBrisanjeDomacinaController(new PretragaBrisanjeDomacinForma());
         pretragaBrisanjeDomacinaController.otvoriFormu();
+    }
+
+    public PretragaBrisanjeDomacinaController getPretragaBrisanjeDomacinaController() {
+        return pretragaBrisanjeDomacinaController;
     }
     
 }

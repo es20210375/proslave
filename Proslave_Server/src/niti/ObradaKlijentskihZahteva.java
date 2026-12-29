@@ -91,6 +91,16 @@ public class ObradaKlijentskihZahteva extends Thread{
                     Controller.getInstacne().izbrisiDomacina(domacinBrisanje);
                     odgovor.setOdgovor(null);
                     break;
+                case VRATI_SVE_DOMACINE_PROSLAVE_PO_KRITERIJUMU:
+                    String unos1=(String) zahtev.getParametar();
+                    List<DomacinProslave>domacinPoKriterijumu=Controller.getInstacne().vratiSveDomacineProslavePoKriterijumu(unos1);
+                    odgovor.setOdgovor(domacinPoKriterijumu);
+                    break;
+                case IZMENI_DOMACINA_PROSLAVE:
+                    DomacinProslave izmena=(DomacinProslave) zahtev.getParametar();
+                    Controller.getInstacne().izmeniDomacinaProslave(izmena);
+                    odgovor.setOdgovor(null);
+                    break;
                 default:
                     throw new AssertionError();
                     

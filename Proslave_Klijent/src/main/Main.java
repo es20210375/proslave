@@ -5,6 +5,7 @@
 package main;
 
 import cordinator.Cordinator;
+import komunikacija.Komunikacija;
 
 /**
  *
@@ -12,6 +13,7 @@ import cordinator.Cordinator;
  */
 public class Main {
     public static void main(String[] args) {
+        Komunikacija.getInstance().komunikacija();
         Cordinator.getInstance().otvoriLogInFormu();
     }
 }

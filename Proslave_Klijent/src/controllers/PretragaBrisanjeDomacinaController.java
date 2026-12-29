@@ -4,6 +4,7 @@
  */
 package controllers;
 
+import cordinator.Cordinator;
 import domen.DomacinProslave;
 import forme.PretragaBrisanjeDomacinForma;
 import forme.TabelaSviDomaciniProslave;
@@ -30,11 +31,12 @@ public class PretragaBrisanjeDomacinaController {
        pbdf.setVisible(true);
     }
 
-    private void pripremiFormu() {
-        Komunikacija.getInstance().komunikacija();
+    public void pripremiFormu() {
+       
         List<DomacinProslave>lista=Komunikacija.getInstance().vratiSveDomacineProslave();
         TabelaSviDomaciniProslave model=new TabelaSviDomaciniProslave(lista);
         pbdf.getjTable1().setModel(model);
+        pbdf.getjTextFieldImePretraga().setText(" ");
     
     }
 
@@ -53,10 +55,51 @@ public class PretragaBrisanjeDomacinaController {
     }
         TabelaSviDomaciniProslave model=(TabelaSviDomaciniProslave) pbdf.getjTable1().getModel();
         DomacinProslave dp=model.getLista().get(id);
-        Komunikacija.getInstance().komunikacija();
         Komunikacija.getInstance().izbrisiDomacina(dp);
         pripremiFormu();
         
+        }
+    });
+    pbdf.addPretraziActionLisener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            pretrazi(e);
+        }
+
+        private void pretrazi(ActionEvent e) {
+           String unos=pbdf.getjTextFieldImePretraga().getText().trim();
+       
+           List<DomacinProslave>listaPoKriterijumu=Komunikacija.getInstance().vratiSveDomacinePoKriterijumu(unos);
+           if(listaPoKriterijumu.isEmpty()){
+               JOptionPane.showMessageDialog(pbdf, "Nije moguce pronaci domacina proslave po zadatom kriterijumu", "Greska", JOptionPane.ERROR_MESSAGE);
+           }else{
+               TabelaSviDomaciniProslave model=new TabelaSviDomaciniProslave(listaPoKriterijumu);
+              pbdf.getjTable1().setModel(model);
+           }
+        }
+    });
+    pbdf.addResetujActionLisener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            resetuj(e);
+        }
+
+        private void resetuj(ActionEvent e) {
+        pripremiFormu();
+        }
+    });
+    pbdf.addAzurirajActionLisener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+             int id=pbdf.getjTable1().getSelectedRow();
+         if (id == -1) {
+        JOptionPane.showMessageDialog(pbdf, "Izaberite domacina!");
+        return;
+           }
+        TabelaSviDomaciniProslave model=(TabelaSviDomaciniProslave) pbdf.getjTable1().getModel();
+        DomacinProslave dp=model.getLista().get(id);
+            Cordinator.getInstance().otvoriKreirajDomacinaProslaveFormu(dp);
+            
         }
     });
     }
